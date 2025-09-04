@@ -1,0 +1,21 @@
+main
+| -> ft_init_prompt
+| | -> ft_dup_matrix(envp)
+| | -> init_vars(prompt, str, argv)
+
+| -> ft_getprompt
+| | -> get_user
+| | -> get_home
+
+| -> ft_tokenize_and_expand
+| | ->  ft_tokenizer
+| | -> expand_tokens
+
+| -> parse_tokens
+| | -> new_cmd_node
+| | -> ft_lstadd_back
+| | -> if pipe -> handle_pipe -> else -> parse_token_group
+| -> execute
+| | -> if -> isbuilint -> exec_builtin
+
+| -> add_history
